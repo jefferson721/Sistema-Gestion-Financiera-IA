@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Gestión Financiera</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- VISTA DE LOGIN -->
+    <div
+      id="login-view"
+      class="login-container d-flex justify-content-center align-items-center min-vh-100"
+    >
+      <div class="card shadow-lg" style="width: 100%; max-width: 450px">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <span style="font-size: 3rem">💵</span>
+            <h1 class="card-title mt-3">FinanzasAAP</h1>
+            <p class="text-muted">Sistema de Gestión Financiera</p>
+          </div>
+
+          <ul class="nav nav-tabs nav-justified mb-4" role="tablist">
+            <li class="nav-item">
+              <button
+                class="nav-link active"
+                id="login-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#login-form"
+              >
+                Ingresar
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link"
+                id="register-tab"
+                data-bs-toggle="tab"
+                data-bs-target="#register-form"
+              >
+                Registrarse
+              </button>
+            </li>
+          </ul>
+
+          <!-- TAB: LOGIN -->
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="login-form">
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label for="loginEmail" class="form-label">
+                    <i class="bi bi-envelope"></i> Correo Electrónico
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="loginEmail"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="loginPassword" class="form-label">
+                    <i class="bi bi-lock"></i> Contraseña
+                  </label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="loginPassword"
+                    required
+                  />
+                </div>
+                <div class="mb-3 form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="adminCheck"
+                  />
+                  <label class="form-check-label" for="adminCheck">
+                    Acceso de Administrador
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  <i class="bi bi-box-arrow-in-right"></i> Ingresar
+                </button>
+              </form>
+
+              <div class="alert alert-info mt-3" role="alert">
+                <strong>Demo:</strong><br />
+                Usuario: user@test.com | Pass: 1234<br />
+                Admin: admin@test.com | Pass: admin123
+              </div>
+            </div>
+
+            <!-- TAB: REGISTER -->
+            <div class="tab-pane fade" id="register-form">
+              <form id="registerForm">
+                <div class="mb-3">
+                  <label for="registerName" class="form-label">
+                    <i class="bi bi-person"></i> Nombre
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="registerName"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="registerEmail" class="form-label">
+                    <i class="bi bi-envelope"></i> Correo Electrónico
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="registerEmail"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="registerPassword" class="form-label">
+                    <i class="bi bi-lock"></i> Contraseña
+                  </label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="registerPassword"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="registerConfirmPassword" class="form-label">
+                    <i class="bi bi-lock-check"></i> Confirmar Contraseña
+                  </label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="registerConfirmPassword"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">
+                    <i class="bi bi-person-badge"></i> Tipo de Cuenta
+                  </label>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="registerRole"
+                      id="registerRoleUser"
+                      value="user"
+                      checked
+                    />
+                    <label class="form-check-label" for="registerRoleUser">
+                      Usuario Regular
+                    </label>
+                  </div>
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="registerRole"
+                      id="registerRoleAdmin"
+                      value="admin"
+                    />
+                    <label class="form-check-label" for="registerRoleAdmin">
+                      Administrador
+                    </label>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-success w-100">
+                  <i class="bi bi-pencil-square"></i> Registrarse
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISTA PRINCIPAL (USUARIO) -->
+    <div id="user-view" class="d-none">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow">
+        <div class="container-fluid">
+          <a class="navbar-brand fw-bold" href="#">
+            <span>💵</span> FinanzasAAP
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <span class="nav-link" id="userNameDisplay">Usuario</span>
+              </li>
+              <li class="nav-item">
+                <button
+                  class="btn btn-outline-light btn-sm ms-3"
+                  id="logoutBtn"
+                >
+                  <i class="bi bi-box-arrow-right"></i> Salir
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <div class="container-fluid py-4">
+        <!-- TABS PRINCIPALES -->
+        <ul class="nav nav-tabs nav-justified mb-4" role="tablist">
+          <li class="nav-item">
+            <button
+              class="nav-link active"
+              id="dashboard-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#dashboard"
+            >
+              <i class="bi bi-speedometer2"></i> Inicio
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              id="movements-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#movements"
+            >
+              <i class="bi bi-arrow-left-right"></i> Movimientos
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              id="categories-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#categories"
+            >
+              <i class="bi bi-tags"></i> Categorías
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              id="budget-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#budget"
+            >
+              <i class="bi bi-calendar-check"></i> Presupuesto
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              id="reports-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#reports"
+            >
+              <i class="bi bi-file-earmark-pdf"></i> Reportes
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- DASHBOARD -->
+          <div class="tab-pane fade show active" id="dashboard">
+            <div class="row mb-4">
+              <div class="col-md-3">
+                <div class="card text-white bg-success">
+                  <div class="card-body">
+                    <h5 class="card-title">Ingresos</h5>
+                    <h3 id="totalIncome">$0.00</h3>
+                    <small>Este mes</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-white bg-danger">
+                  <div class="card-body">
+                    <h5 class="card-title">Gastos</h5>
+                    <h3 id="totalExpense">$0.00</h3>
+                    <small>Este mes</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-white bg-info">
+                  <div class="card-body">
+                    <h5 class="card-title">Balance</h5>
+                    <h3 id="generalBalance">$0.00</h3>
+                    <small>Total acumulado</small>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                  <div class="card-body">
+                    <h5 class="card-title">Presupuesto</h5>
+                    <h3 id="budgetStatus">$0.00</h3>
+                    <small>Disponible</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Últimos Movimientos</h5>
+                  </div>
+                  <div class="card-body">
+                    <div
+                      id="recentMovements"
+                      style="max-height: 400px; overflow-y: auto"
+                    >
+                      <p class="text-muted">Sin movimientos</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Gastos por Categoría</h5>
+                  </div>
+                  <div class="card-body">
+                    <div
+                      id="expenseByCategory"
+                      style="max-height: 400px; overflow-y: auto"
+                    >
+                      <p class="text-muted">Sin datos</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MOVIMIENTOS -->
+          <div class="tab-pane fade" id="movements">
+            <div class="card mb-4">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                  <i class="bi bi-plus-circle"></i> Registrar Nuevo Movimiento
+                </h5>
+              </div>
+              <div class="card-body">
+                <form id="movementForm">
+                  <div class="row">
+                    <div class="col-md-3">
+                      <label for="movementType" class="form-label">Tipo</label>
+                      <select class="form-select" id="movementType" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="income">Ingreso</option>
+                        <option value="expense">Gasto</option>
+                      </select>
+                    </div>
+                    <div class="col-md-3">
+                      <label for="movementCategory" class="form-label"
+                        >Categoría</label
+                      >
+                      <select
+                        class="form-select"
+                        id="movementCategory"
+                        required
+                      >
+                        <option value="">Cargar categorías...</option>
+                      </select>
+                    </div>
+                    <div class="col-md-2">
+                      <label for="movementAmount" class="form-label"
+                        >Monto</label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="movementAmount"
+                        step="0.01"
+                        placeholder="0.00"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      <label for="movementDate" class="form-label">Fecha</label>
+                      <input
+                        type="date"
+                        class="form-control"
+                        id="movementDate"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-2">
+                      <label class="form-label">&nbsp;</label>
+                      <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-check-lg"></i> Agregar
+                      </button>
+                    </div>
+                  </div>
+                  <div class="row mt-3">
+                    <div class="col-md-12">
+                      <label for="movementDescription" class="form-label"
+                        >Descripción</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="movementDescription"
+                        rows="2"
+                        placeholder="Detalles adicionales..."
+                      ></textarea>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- FILTROS -->
+            <div class="card mb-4">
+              <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="bi bi-funnel"></i> Filtros</h5>
+              </div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-3">
+                    <label for="filterType" class="form-label">Tipo</label>
+                    <select class="form-select" id="filterType">
+                      <option value="">Todos</option>
+                      <option value="income">Ingresos</option>
+                      <option value="expense">Gastos</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="filterCategory" class="form-label"
+                      >Categoría</label
+                    >
+                    <select class="form-select" id="filterCategory">
+                      <option value="">Todas</option>
+                    </select>
+                  </div>
+                  <div class="col-md-2">
+                    <label for="filterDateFrom" class="form-label">Desde</label>
+                    <input
+                      type="date"
+                      class="form-control"
+                      id="filterDateFrom"
+                    />
+                  </div>
+                  <div class="col-md-2">
+                    <label for="filterDateTo" class="form-label">Hasta</label>
+                    <input type="date" class="form-control" id="filterDateTo" />
+                  </div>
+                  <div class="col-md-2">
+                    <label class="form-label">&nbsp;</label>
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary w-100"
+                      id="applyFiltersBtn"
+                    >
+                      <i class="bi bi-search"></i> Filtrar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TABLA DE MOVIMIENTOS -->
+            <div class="card">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                  <i class="bi bi-list-ul"></i> Historial de Movimientos
+                </h5>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Fecha</th>
+                      <th>Tipo</th>
+                      <th>Categoría</th>
+                      <th>Descripción</th>
+                      <th>Monto</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="movementsTable">
+                    <tr>
+                      <td colspan="6" class="text-center text-muted">
+                        Sin movimientos registrados
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATEGORÍAS -->
+          <div class="tab-pane fade" id="categories">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-plus-circle"></i> Nueva Categoría
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <form id="categoryForm">
+                      <div class="mb-3">
+                        <label for="categoryName" class="form-label"
+                          >Nombre</label
+                        >
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="categoryName"
+                          required
+                        />
+                      </div>
+                      <div class="mb-3">
+                        <label for="categoryType" class="form-label"
+                          >Tipo</label
+                        >
+                        <select class="form-select" id="categoryType" required>
+                          <option value="">Seleccionar...</option>
+                          <option value="income">Ingreso</option>
+                          <option value="expense">Gasto</option>
+                        </select>
+                      </div>
+                      <div class="mb-3">
+                        <label for="categoryColor" class="form-label"
+                          >Color</label
+                        >
+                        <input
+                          type="color"
+                          class="form-control form-control-color"
+                          id="categoryColor"
+                          value="#007bff"
+                        />
+                      </div>
+                      <button type="submit" class="btn btn-success w-100">
+                        <i class="bi bi-check-lg"></i> Crear Categoría
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-tags"></i> Tus Categorías
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div id="categoriesList">
+                      <p class="text-muted">Sin categorías personalizadas</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRESUPUESTO -->
+          <div class="tab-pane fade" id="budget">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="card mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-calendar-check"></i> Presupuesto Mensual
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <form id="budgetForm">
+                      <div class="mb-3">
+                        <label for="budgetMonth" class="form-label">Mes</label>
+                        <input
+                          type="month"
+                          class="form-control"
+                          id="budgetMonth"
+                          required
+                        />
+                      </div>
+                      <div class="mb-3">
+                        <label for="budgetAmount" class="form-label"
+                          >Límite de Gastos</label
+                        >
+                        <input
+                          type="number"
+                          class="form-control"
+                          id="budgetAmount"
+                          step="0.01"
+                          placeholder="0.00"
+                          required
+                        />
+                      </div>
+                      <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-check-lg"></i> Establecer Presupuesto
+                      </button>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-bar-chart"></i> Estado del Presupuesto
+                    </h5>
+                  </div>
+                  <div class="card-body" id="budgetStatus">
+                    <p class="text-muted">No hay presupuesto establecido</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REPORTES -->
+          <div class="tab-pane fade" id="reports">
+            <div class="row">
+              <div class="col-md-12">
+                <div class="card mb-4">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-download"></i> Generar Reportes
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-3">
+                        <button
+                          class="btn btn-outline-primary w-100"
+                          id="reportMonthlyBtn"
+                        >
+                          <i class="bi bi-calendar"></i> Reporte Mensual
+                        </button>
+                      </div>
+                      <div class="col-md-3">
+                        <button
+                          class="btn btn-outline-primary w-100"
+                          id="reportYearlyBtn"
+                        >
+                          <i class="bi bi-calendar2"></i> Reporte Anual
+                        </button>
+                      </div>
+                      <div class="col-md-3">
+                        <button
+                          class="btn btn-outline-primary w-100"
+                          id="reportCategoryBtn"
+                        >
+                          <i class="bi bi-tags"></i> Por Categorías
+                        </button>
+                      </div>
+                      <div class="col-md-3">
+                        <button
+                          class="btn btn-outline-primary w-100"
+                          id="reportExportBtn"
+                        >
+                          <i class="bi bi-file-earmark-excel"></i> Exportar CSV
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-graph-up"></i> Análisis de Datos
+                    </h5>
+                  </div>
+                  <div class="card-body" id="reportContent">
+                    <p class="text-muted">
+                      Selecciona una opción para generar reportes
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISTA ADMIN -->
+    <div id="admin-view" class="d-none">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-danger shadow">
+        <div class="container-fluid">
+          <a class="navbar-brand fw-bold" href="#">
+            <span>💵</span> FinanzasAAP
+          </a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#adminNavbar"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="adminNavbar">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <span class="nav-link" id="adminNameDisplay"
+                  >Administrador</span
+                >
+              </li>
+              <li class="nav-item">
+                <button
+                  class="btn btn-outline-light btn-sm ms-3"
+                  id="adminLogoutBtn"
+                >
+                  <i class="bi bi-box-arrow-right"></i> Salir
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+
+      <div class="container-fluid py-4">
+        <ul class="nav nav-tabs nav-justified mb-4" role="tablist">
+          <li class="nav-item">
+            <button
+              class="nav-link active"
+              id="admin-dashboard-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#admin-dashboard"
+            >
+              <i class="bi bi-speedometer2"></i> Inicio
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              id="admin-users-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#admin-users"
+            >
+              <i class="bi bi-people"></i> Usuarios
+            </button>
+          </li>
+          <li class="nav-item">
+            <button
+              class="nav-link"
+              id="admin-reports-tab"
+              data-bs-toggle="tab"
+              data-bs-target="#admin-reports"
+            >
+              <i class="bi bi-file-earmark-pdf"></i> Reportes
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- ADMIN DASHBOARD -->
+          <div class="tab-pane fade show active" id="admin-dashboard">
+            <div class="row mb-4">
+              <div class="col-md-3">
+                <div class="card text-white bg-info">
+                  <div class="card-body">
+                    <h5 class="card-title">Total Usuarios</h5>
+                    <h3 id="totalUsers">0</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-white bg-success">
+                  <div class="card-body">
+                    <h5 class="card-title">Ingresos Totales</h5>
+                    <h3 id="adminTotalIncome">$0.00</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-white bg-danger">
+                  <div class="card-body">
+                    <h5 class="card-title">Gastos Totales</h5>
+                    <h3 id="adminTotalExpense">$0.00</h3>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-3">
+                <div class="card text-white bg-warning">
+                  <div class="card-body">
+                    <h5 class="card-title">En Sobrepresupuesto</h5>
+                    <h3 id="overBudgetUsers">0</h3>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN USUARIOS -->
+          <div class="tab-pane fade" id="admin-users">
+            <div class="card">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">
+                  <i class="bi bi-people"></i> Gestión de Usuarios
+                </h5>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Usuario</th>
+                      <th>Email</th>
+                      <th>Balance</th>
+                      <th>Ingresos</th>
+                      <th>Gastos</th>
+                      <th>Presupuesto</th>
+                      <th>Estado</th>
+                      <th>Acciones</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersTable">
+                    <tr>
+                      <td colspan="8" class="text-center text-muted">
+                        Cargando usuarios...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ADMIN REPORTES -->
+          <div class="tab-pane fade" id="admin-reports">
+            <div class="row mb-4">
+              <div class="col-md-12">
+                <div class="card">
+                  <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                      <i class="bi bi-download"></i> Reportes Generales
+                    </h5>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-4">
+                        <button
+                          class="btn btn-outline-primary w-100"
+                          id="adminReportBalanceBtn"
+                        >
+                          <i class="bi bi-pie-chart"></i> Resumen Financiero
+                        </button>
+                      </div>
+                      <div class="col-md-4">
+                        <button
+                          class="btn btn-outline-primary w-100"
+                          id="adminReportOverBudgetBtn"
+                        >
+                          <i class="bi bi-exclamation-triangle"></i>
+                          Sobrepresupuestos
+                        </button>
+                      </div>
+                      <div class="col-md-4">
+                        <button
+                          class="btn btn-outline-primary w-100"
+                          id="adminReportExportBtn"
+                        >
+                          <i class="bi bi-file-earmark-excel"></i> Exportar
+                          Datos
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-graph-up"></i> Análisis</h5>
+              </div>
+              <div class="card-body" id="adminReportContent">
+                <p class="text-muted">
+                  Selecciona una opción para generar reportes
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL PARA EDITAR MOVIMIENTO -->
+    <div class="modal fade" id="editMovementModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title">Editar Movimiento</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <form id="editMovementForm">
+            <div class="modal-body">
+              <input type="hidden" id="editMovementId" />
+              <div class="mb-3">
+                <label for="editMovementType" class="form-label">Tipo</label>
+                <select class="form-select" id="editMovementType" required>
+                  <option value="income">Ingreso</option>
+                  <option value="expense">Gasto</option>
+                </select>
+              </div>
+              <div class="mb-3">
+                <label for="editMovementCategory" class="form-label"
+                  >Categoría</label
+                >
+                <select
+                  class="form-select"
+                  id="editMovementCategory"
+                  required
+                ></select>
+              </div>
+              <div class="mb-3">
+                <label for="editMovementAmount" class="form-label">Monto</label>
+                <input
+                  type="number"
+                  class="form-control"
+                  id="editMovementAmount"
+                  step="0.01"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="editMovementDate" class="form-label">Fecha</label>
+                <input
+                  type="date"
+                  class="form-control"
+                  id="editMovementDate"
+                  required
+                />
+              </div>
+              <div class="mb-3">
+                <label for="editMovementDescription" class="form-label"
+                  >Descripción</label
+                >
+                <textarea
+                  class="form-control"
+                  id="editMovementDescription"
+                  rows="3"
+                ></textarea>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Cancelar
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Guardar Cambios
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/modules/storage.js"></script>
+    <script src="js/modules/finance.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/ui.js"></script>
+    <script src="js/modules/user.js"></script>
+    <script src="js/modules/admin.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
